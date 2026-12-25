@@ -1118,7 +1118,7 @@ function farmOpen(done){
   fTry(store("cfs")).then(ok=>{if(ok)return go();$("farm").hidden=false;L.hidden=false;const I=$("fPw"),B=$("fPwB"),E=$("fPwE");setTimeout(()=>I.focus(),300);
     const sub=async()=>{B.disabled=true;E.textContent="";if(await fTry(I.value)){ding(9,.08);L.hidden=true;go()}else{E.textContent="Olmadı. Bir daha dene, sen bilirsin";L.querySelector(".lk").classList.remove("no");void L.offsetWidth;L.querySelector(".lk").classList.add("no");ding(1,.06)}B.disabled=false};
     B.onclick=sub;I.onkeydown=e=>{if(e.key=="Enter")sub()}})}
-const FARM_CAP = ["Fotoğraf 1","Fotoğraf 2","Fotoğraf 3","Fotoğraf 4","Fotoğraf 5"];
+const FARM_CAP = ["Bir kahve, bir de sen","Kış ortasında dondurma","Yanında hep böyle gülüyorum","Asansörde bile yakışıyoruz","Gün batarken bile sen parlıyordun"];
 const FMAP = [
   "############",
   "#HHHH..,..r#",
@@ -1189,7 +1189,7 @@ function farmStart(done){
     if(o.bq){w.fillStyle="#2b8a63";w.fillRect(X-1,Y-9,2,4);w.fillStyle="#ef4a60";w.fillRect(X-3,Y-12,2,2);w.fillRect(X+1,Y-12,2,2);w.fillStyle="#ffd257";w.fillRect(X-1,Y-13,2,2)}
     if(o.can){w.fillStyle="#7d8ea0";w.fillRect(X+4,Y-8,4,4);w.fillStyle="#3f8fcf";w.fillRect(X+5,Y-8,2,1)}
     if(o.bag){w.fillStyle="#c79a5b";w.fillRect(X+4,Y-8,4,4);w.fillStyle="#8a5530";w.fillRect(X+5,Y-9,2,1)}};
-  const ME={hair:"#6b3b22",skin:"#f6cfb2",shirt:"#c9213b",pants:"#4a3a5c",long:1},ER={hair:"#1d1a1a",skin:"#e9bf9c",shirt:"#2b3d6b",pants:"#2a2a33"},DE={hair:"#dcdcdc",skin:"#e8bf9a",shirt:"#4e7a3a",pants:"#5b3a26",beard:"#e6e6e6",hat:1};
+  const ME={hair:"#8a3324",skin:"#f6cfb2",shirt:"#c9213b",pants:"#4a3a5c",long:1},ER={hair:"#1d1a1a",skin:"#e9bf9c",shirt:"#22252b",pants:"#2a2a33",beard:"#4a3a32"},DE={hair:"#dcdcdc",skin:"#e8bf9a",shirt:"#4e7a3a",pants:"#5b3a26",beard:"#e6e6e6",hat:1};
   const cat=(X,Y,t)=>{X=Math.round(X);Y=Math.round(Y);w.fillStyle="rgba(0,0,0,.2)";w.fillRect(X-4,Y-1,8,2);w.fillStyle="#fffaf2";w.fillRect(X-4,Y-5,7,4);w.fillRect(X+2,Y-8,4,4);w.fillRect(X+2,Y-9,1,1);w.fillRect(X+5,Y-9,1,1);w.fillRect(X-6,Y-7+(Math.sin(t*4)>0?1:0),2,1);w.fillRect(X-5,Y-6,1,2);w.fillStyle="#3a2a20";w.fillRect(X+3,Y-7,1,1);w.fillRect(X+5,Y-7,1,1);w.fillStyle="#f29aa0";w.fillRect(X+4,Y-6,1,1)};
   const heart=(X,Y,s)=>{w.fillStyle="#ef4a60";w.fillRect(X-3,Y-2,2,1);w.fillRect(X+1,Y-2,2,1);w.fillRect(X-4,Y-1,8,2);w.fillRect(X-3,Y+1,6,1);w.fillRect(X-2,Y+2,4,1);w.fillRect(X-1,Y+3,2,1);w.fillStyle="#ffc4cb";w.fillRect(X-3,Y-1,1,1);
     if(s){w.fillStyle="#fff6c8";w.fillRect(X+4,Y-5,1,3);w.fillRect(X+3,Y-4,3,1)}};
