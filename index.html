@@ -95,6 +95,12 @@ button:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
 #fTalk{position:absolute;left:10px;right:10px;bottom:max(14px,env(safe-area-inset-bottom));background:#fff3e2;border:3px solid #7a4b2c;border-radius:12px;padding:10px 14px;color:#3d1019;font-size:15px;line-height:1.4;box-shadow:0 4px 0 rgba(0,0,0,.3);opacity:0;transform:translateY(12px);transition:.3s;pointer-events:none}
 #fTalk.on{opacity:1;transform:none}#fTalk b{display:block;color:#c9213b;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
 #fPol{position:absolute;inset:0;background:rgba(8,18,8,.78);display:grid;place-items:center;align-content:center;gap:16px;z-index:3}#fPol[hidden],#fAlbD[hidden],#fCam [hidden],#fCam[hidden]{display:none}
+#fLock{position:absolute;inset:0;z-index:5;background:radial-gradient(ellipse at 50% 30%,#2f5a2a,#12240f);display:grid;place-items:center;padding:20px}#fLock[hidden]{display:none}
+#fLock .lk{background:#fff3e2;border:3px solid #7a4b2c;border-radius:16px;padding:22px 20px;width:min(88vw,360px);text-align:center;color:#3d1019;box-shadow:0 6px 0 rgba(0,0,0,.35)}#fLock .lk.no{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+#fLock h3{font:22px/1.2 "Yeseva One",Georgia,serif;color:#c9213b;margin:0 0 8px}#fLock p{margin:0 0 14px;font-size:15px;line-height:1.4}
+#fPw{width:100%;box-sizing:border-box;font:700 22px "Nunito Sans",system-ui,sans-serif;text-align:center;letter-spacing:.12em;padding:10px;border:2px solid #d9b592;border-radius:10px;background:#fff;color:#3d1019}#fPw:focus{outline:0;border-color:#c9213b}
+#fLock small{display:block;margin:8px 0 2px;color:#8a3d49;font-size:13.5px}#fPwE{display:block;min-height:20px;color:#c9213b;font-size:14px;margin-bottom:8px}
 #fPol small{color:#ffe3a3;font-size:15px;font-weight:600}
 .pol{margin:0;background:#fffdf8;padding:12px 12px 6px;width:min(72vw,300px);box-shadow:0 12px 34px rgba(0,0,0,.5);transform:rotate(-3deg)}#fPol .pol{animation:polIn .8s cubic-bezier(.2,1.3,.4,1)}
 .pol .ph{aspect-ratio:1;background:#ece3d6;display:grid;place-items:center;overflow:hidden;color:#9a8b78;font-size:15px}.pol img{width:100%;height:100%;object-fit:cover;display:block}
@@ -150,6 +156,7 @@ button:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
 <div id="note" class="off" role="status"><b id="line"></b><small id="count"></small></div>
 <button id="again" class="off">Mektubu oku</button>
 <div id="farm" hidden><canvas id="fc"></canvas><div id="fq"></div><button id="fAlb">Albüm 0/5</button><div id="fTalk"></div>
+<div id="fLock" hidden><div class="lk"><h3>Bu çiftlik sadece sana özel</h3><p>İçinde ikimizin fotoğrafları var. Kapıyı açmak için şifreyi gir.</p><input id="fPw" inputmode="numeric" autocomplete="off" placeholder="gg.aa.yyyy" aria-label="Şifre"><small>İpucu: Sevgili olduğumuz gün</small><b id="fPwE"></b><button id="fPwB" class="fbtn">Aç</button></div></div>
 <div id="fPol" hidden><small></small><figure class="pol"><div class="ph"></div><p></p></figure><button class="fbtn">Devam</button></div>
 <div id="fAlbD" hidden><button class="fx" aria-label="Kapat">×</button><h3>Albümümüz</h3><div></div></div>
 <div id="fCam" hidden><video id="fVid" playsinline muted hidden></video><img id="fShot" alt="Bizim ilk yılbaşımız" hidden><i class="cn a"></i><i class="cn b"></i><i class="cn c"></i><i class="cn d"></i><span id="fRec">● REC</span><span id="fDate">31.12.2026</span><span class="fo"></span>
@@ -1097,7 +1104,20 @@ function size(){
 addEventListener("resize",size);size();setTimeout(initGL,60);if(!still)requestAnimationFrame(frame);
 
 /* ================= çiftlik oyunu: mektuptan sonra, kalpten ve buketten önce ================= */
-const FARM_PHOTO = ["foto1.jpg","foto2.jpg","foto3.jpg","foto4.jpg","foto5.jpg"];
+const FARM_PHOTO = ["foto1.enc","foto2.enc","foto3.enc","foto4.enc","foto5.enc"];
+/* fotoğraflar şifreli durur; sadece doğru şifreyle bu telefonda açılır */
+const FCRY={salt:"npIESMhvm3RJZoKR30lEmg==",it:250000,check:"hMKiZVL32I91lpgYdPr7JlPeNuPd0AANLkmbn/kb"};
+let FKEY=null;const fURL={};
+const b64=s=>Uint8Array.from(atob(s),ch=>ch.charCodeAt(0));
+async function fKey(pw){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(FCRY.salt),iterations:FCRY.it,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["decrypt"])}
+const fDec=(key,buf)=>crypto.subtle.decrypt({name:"AES-GCM",iv:buf.slice(0,12)},key,buf.slice(12));
+async function fTry(pw){pw=(pw||"").replace(/\D/g,"");if(!pw)return false;try{const k=await fKey(pw);await fDec(k,b64(FCRY.check));FKEY=k;store("cfs",pw);return true}catch{return false}}
+async function fPhoto(i){if(fURL[i])return fURL[i];if(!FKEY)throw 0;const r=await fetch(FARM_PHOTO[i]);if(!r.ok)throw 0;const d=await fDec(FKEY,new Uint8Array(await r.arrayBuffer()));return fURL[i]=URL.createObjectURL(new Blob([d],{type:"image/jpeg"}))}
+function farmOpen(done){
+  const go=()=>farmStart(done),L=$("fLock");
+  fTry(store("cfs")).then(ok=>{if(ok)return go();$("farm").hidden=false;L.hidden=false;const I=$("fPw"),B=$("fPwB"),E=$("fPwE");setTimeout(()=>I.focus(),300);
+    const sub=async()=>{B.disabled=true;E.textContent="";if(await fTry(I.value)){ding(9,.08);L.hidden=true;go()}else{E.textContent="Olmadı. Bir daha dene, sen bilirsin";L.querySelector(".lk").classList.remove("no");void L.offsetWidth;L.querySelector(".lk").classList.add("no");ding(1,.06)}B.disabled=false};
+    B.onclick=sub;I.onkeydown=e=>{if(e.key=="Enter")sub()}})}
 const FARM_CAP = ["Fotoğraf 1","Fotoğraf 2","Fotoğraf 3","Fotoğraf 4","Fotoğraf 5"];
 const FMAP = [
   "############",
@@ -1126,7 +1146,7 @@ const FQ = [
   ()=>FS.cat==2?"Pamuk'u Nuri Dede'ye götür":FS.cat==1?"Pamuk'u bul. Bir köşede saklanıyor olmalı":"Nuri Dede'yle konuş",
   ()=>FS.picked<3?`Açan çiçekleri topla (${FS.picked}/3)`:"Erkut evin önünde seni bekliyor. Çiçekleri ona götür"];
 let FS=null;
-function farmOpen(done){
+function farmStart(done){
   const Z=$("farm"),c=$("fc"),x=c.getContext("2d"),wc=document.createElement("canvas"),w=wc.getContext("2d"),bg=document.createElement("canvas"),b=bg.getContext("2d");
   wc.width=bg.width=FW*TS;wc.height=bg.height=FH*TS;
   const q0=Math.min(5,+(store("ciftlik")||0));
@@ -1179,7 +1199,7 @@ function farmOpen(done){
   fit();addEventListener("resize",fit);
   const say2=(who,t,ms)=>{const T=$("fTalk");T.innerHTML=(who?`<b>${who}</b>`:"")+t;T.classList.add("on");clearTimeout(say2.h);if(ms!==0)say2.h=setTimeout(()=>T.classList.remove("on"),ms||5200)};
   const quest=()=>{$("fq").innerHTML=FS.q<5?`<b>Görev ${FS.q+1}/5</b>${FQ[FS.q]()}`:"<b>Tamamlandı</b>Bütün fotoğraflar açıldı";$("fAlb").textContent=`Albüm ${Math.min(FS.q,5)}/5`};
-  const photo=(i,el)=>{el.innerHTML="";const im=new Image();im.alt=FARM_CAP[i];im.onerror=()=>{el.textContent=FARM_CAP[i]};im.src=FARM_PHOTO[i];el.appendChild(im)};
+  const photo=(i,el)=>{el.textContent="…";fPhoto(i).then(u=>{const im=new Image();im.alt=FARM_CAP[i];im.src=u;el.replaceChildren(im)}).catch(()=>{el.textContent=FARM_CAP[i]})};
   const unlock=(i,then)=>{FS.busy=true;[0,4,7,9].forEach((k,j)=>setTimeout(()=>ding(k,.07),j*140));const P=$("fPol");photo(i,P.querySelector(".ph"));P.querySelector("p").textContent=FARM_CAP[i];P.querySelector("small").textContent=`${i+1}. fotoğrafın kilidi açıldı`;P.hidden=false;
     P.querySelector("button").onclick=()=>{P.hidden=true;FS.busy=false;then&&then()}};
   const finish=i=>{FS.q=i+1;store("ciftlik",FS.q);quest();unlock(i,()=>{quest();if(FS.q==3)say2("","Nuri Dede'nin yanına git, bir derdi var gibi.");if(FS.q==2)say2("","Çiftlikte bir şeyler parlıyor. Dikkatli bak.");if(FS.q==4)say2("","Çiçekler açtı. Hepsini topla.");if(FS.q==1)say2("","Tohumlar susadı. Kuyu sağ üstte.")})};
@@ -1251,7 +1271,7 @@ function farmEnd(){
   const go=()=>{store("ciftlik",5);$("fq").innerHTML="<b>Son görev</b>Bu görev oyunda değil";
     setTimeout(()=>{const C=$("fCam"),[s,a,b]=FS.view;C.style.setProperty("--fx",a+(FERK[0]+1)*TS*s+"px");C.style.setProperty("--fy",b+(FERK[1]*TS-2)*s+"px");$("farm").classList.add("cam");C.hidden=false;[0,4,7].forEach((k,j)=>setTimeout(()=>ding(k,.06),j*200))},1200)};
   if(FS.q<5){FS.q=4;$("fTalk").innerHTML="<b>Erkut</b>Sonunda geldin. Bu çiçekler benim için mi? Gel, yanıma gel.";$("fTalk").classList.add("on");setTimeout(()=>{$("fTalk").classList.remove("on");FS.q=5;store("ciftlik",5);[0,4,7,9].forEach((k,j)=>setTimeout(()=>ding(k,.07),j*140));
-    const P=$("fPol");const ph=P.querySelector(".ph");ph.innerHTML="";const im=new Image();im.onerror=()=>{ph.textContent=FARM_CAP[4]};im.src=FARM_PHOTO[4];ph.append(im);P.querySelector("p").textContent=FARM_CAP[4];P.querySelector("small").textContent="5. fotoğrafın kilidi açıldı";P.hidden=false;P.querySelector("button").onclick=()=>{P.hidden=true;go()}},3200)}
+    const P=$("fPol");const ph=P.querySelector(".ph");ph.textContent="…";fPhoto(4).then(u=>{const im=new Image();im.src=u;ph.replaceChildren(im)}).catch(()=>{ph.textContent=FARM_CAP[4]});P.querySelector("p").textContent=FARM_CAP[4];P.querySelector("small").textContent="5. fotoğrafın kilidi açıldı";P.hidden=false;P.querySelector("button").onclick=()=>{P.hidden=true;go()}},3200)}
   else go();
 }
 let camS=null;
@@ -1272,7 +1292,7 @@ async function camStart(){
 function farmClose(){if(camS)camS.getTracks().forEach(t=>t.stop());FS.closed=true;$("farm").hidden=true;$("farm").classList.remove("cam");const d=FS.done;FS=null;d&&d()}
 $("fGo").onclick=camStart;$("fNext").onclick=farmClose;
 
-if(location.hash=="#erkut-ciftlik"){try{localStorage.removeItem("ciftlik")}catch{}farmOpen(()=>{})}
+if(location.hash=="#erkut-ciftlik"){if(!sessionStorage.getItem("ft")){try{localStorage.removeItem("ciftlik");localStorage.removeItem("cfs");sessionStorage.setItem("ft",1)}catch{}}farmOpen(()=>{})}
 }
 </script>
 </body>
