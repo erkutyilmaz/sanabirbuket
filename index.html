@@ -78,12 +78,12 @@ button:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
 #gmenu{position:absolute;inset:0;display:grid;place-items:center;padding:20px}#gmenu[hidden]{display:none}#gmenu .pane{position:static;display:block}#gameD .x{position:absolute;top:max(8px,env(safe-area-inset-top));right:8px;width:48px;height:48px;border-radius:50%;font-size:30px;line-height:1;color:var(--cream);background:rgba(255,243,226,.16);z-index:5}
 #wish{width:100%;min-height:96px;margin-top:12px;padding:10px;border-radius:10px;border:2px solid #e3c6a8;font:16px/1.4 "Nunito Sans",system-ui,sans-serif;resize:none;color:#3d1019;background:#fff}
 #cwD{width:min(96vw,470px);padding-inline:10px}#cwG{display:grid;gap:2px;margin:14px auto 0;width:max-content;max-width:100%}
-#cwG i{display:block;width:var(--c);height:var(--c);border-radius:4px;background:#5a1824;opacity:.88}#cwG label{position:relative;display:block;width:var(--c);height:var(--c)}
+#cwG i{display:block;width:var(--c);height:var(--c);border-radius:4px;background:rgba(122,75,44,.13)}#cwG label{position:relative;display:block;width:var(--c);height:var(--c)}
 #cwG input{width:100%;height:100%;border:0;border-radius:4px;padding:0;text-align:center;font:700 calc(var(--c)*.52)/1 "Nunito Sans",system-ui,sans-serif;text-transform:uppercase;color:#3d1019;background:#fff;box-shadow:inset 0 0 0 1.5px #d9b592;caret-color:transparent}
 #cwG input:focus{outline:0;background:#ffe3a3;box-shadow:inset 0 0 0 2.5px #c9213b}#cwG .on input{background:#fff3d6}#cwG .ok input{background:#d6f2df;box-shadow:inset 0 0 0 1.5px #5aa673;color:#1d5a33}
 #cwG small{position:absolute;top:1px;left:3px;font-size:calc(var(--c)*.3);line-height:1;color:#8a3d49;pointer-events:none}#cwG .gz::after{content:"";position:absolute;inset:3px;border:1.5px solid #c9213b;border-radius:50%;pointer-events:none;opacity:.55}
 #cwClue{min-height:44px;margin-top:10px;padding:8px 10px;border-radius:10px;background:#fff;font-weight:600;font-size:15px}
-#cwL{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;text-align:start;margin-top:10px;font-size:14px}#cwL b{grid-column:1/-1;margin-top:4px;color:#8a3d49}#cwL button{text-align:start;font:inherit;color:inherit;padding:3px 0;min-height:30px}#cwL .ok{text-decoration:line-through;opacity:.5}
+#cwL{display:block;text-align:start;margin-top:12px;font-size:14.5px}#cwL b{display:block;margin:14px 0 2px;color:#c9213b;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}#cwL button{display:flex;align-items:baseline;gap:10px;width:100%;text-align:start;font:inherit;color:inherit;padding:8px 2px;min-height:38px;border-bottom:1px solid #efdcc6}#cwL button i{min-width:20px;font-style:normal;font-weight:700;color:#c9213b}#cwL button em{margin-left:auto;font-style:normal;font-size:12.5px;color:#a8877a;white-space:nowrap}#cwL .ok{text-decoration:line-through;opacity:.5}
 #cwEnd{display:none;margin-top:12px;padding:12px;border-radius:12px;background:#fff;border:2px dashed #c9213b}#cwEnd.on{display:block}#cwEnd b{display:block;font:400 30px/1.2 "Yeseva One",Georgia,serif;color:#c9213b;letter-spacing:.12em}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #farm.cam #fq,#farm.cam #fAlb,#farm.cam #fTalk{display:none}
@@ -265,9 +265,9 @@ const GAME_TARGET = 60;
 const GAME_PRIZE = "Dilediğin bir ödül. Ne istersen, söz.";
 /* Bulmaca: 26 Aralık 00.00'da açılır. Adresin sonuna #erkut-oyun yazılırsa erken görünür */
 const CW_START = "2026-12-26T00:00:00+03:00";
-const CW = [["GALATASARAY", 9, 2, "a"], ["SNAPCHAT", 3, 9, "d"], ["MAVİ", 8, 7, "d"], ["BORNOVA", 3, 5, "d"], ["YENGEÇ", 4, 7, "a"], ["MEŞALE", 6, 11, "d"], ["ET", 7, 11, "a"], ["KAHVALTI", 5, 3, "d"], ["KAHVE", 0, 11, "d"], ["KURABİYEADAM", 1, 1, "a"], ["BARTIN", 11, 0, "a"], ["YAZ", 4, 7, "d"], ["KARINCA", 1, 1, "d"], ["ARABA", 8, 0, "d"], ["KRAL", 3, 0, "a"], ["BAL", 0, 4, "d"], ["DİŞ", 0, 6, "d"], ["NEY", 11, 10, "a"], ["İNEK", 5, 0, "a"], ["BEŞ", 0, 8, "d"], ["ON", 7, 5, "a"], ["SU", 0, 2, "d"], ["DO", 4, 4, "a"], ["İP", 11, 7, "a"]];
-const CW_CLUES = {KURABİYEADAM:"Sana taktığım lakap (bitişik)",GALATASARAY:"Tuttuğum takım",KAHVALTI:"İlk buluşmamızda ne yaptık?",SNAPCHAT:"İlk nerede yazıştık?",BORNOVA:"İlk buluştuğumuz semt",MEŞALE:"Birlikte gittiğimiz, unutamadığım yer",YENGEÇ:"Burcum",BARTIN:"Memleketim",KAHVE:"En sevdiğim içecek",MAVİ:"En sevdiğim renk",YAZ:"En sevdiğim mevsim",ET:"En sevdiğim yemek",KARINCA:"Çalışkanlığıyla bilinen böcek",ARABA:"Dört tekerlekli taşıt",KRAL:"Tahtta oturan",BAL:"Arının ürünü",DİŞ:"Ağızdaki beyaz",NEY:"Üflemeli Mevlevi çalgısı",İNEK:"Süt veren hayvan",BEŞ:"Bir eldeki parmak",ON:"Dokuzdan sonra gelen sayı",SU:"Hayat kaynağı",DO:"Birinci nota",İP:"Uçurtmanın bağlı olduğu"};
-const CW_SECRET = [[9,3],[8,11],[5,3]];
+const CW = [["BARTIN", 10, 2, "a"], ["GALATASARAY", 1, 3, "d"], ["KAHVALTI", 8, 2, "a"], ["KURABİYEADAM", 6, 0, "a"], ["MEŞALE", 1, 7, "d"], ["KAHVE", 6, 0, "d"], ["SNAPCHAT", 4, 1, "a"], ["BORNOVA", 0, 10, "d"], ["MAVİ", 6, 11, "d"], ["ET", 2, 7, "a"], ["YENGEÇ", 1, 0, "a"], ["YAZ", 1, 0, "d"], ["IŞIK", 8, 9, "d"], ["ASIR", 8, 6, "d"], ["KAŞ", 11, 9, "a"], ["ANA", 3, 9, "a"], ["TOP", 1, 9, "a"]];
+const CW_CLUES = {KURABİYEADAM:"Sana taktığım lakap (bitişik)",GALATASARAY:"Tuttuğum takım",KAHVALTI:"İlk buluşmamızda ne yaptık?",SNAPCHAT:"İlk nerede yazıştık?",BORNOVA:"İlk buluştuğumuz semt",MEŞALE:"Birlikte gittiğimiz, unutamadığım yer",YENGEÇ:"Burcum",BARTIN:"Memleketim",KAHVE:"En sevdiğim içecek",MAVİ:"En sevdiğim renk",YAZ:"En sevdiğim mevsim",ET:"En sevdiğim yemek",TOP:"Futbolda tekmelenen",ANA:"Anne",ASIR:"Yüz yıl",IŞIK:"Karanlığı aydınlatır",KAŞ:"Gözün hemen üstünde"};
+const CW_SECRET = [[6,3],[3,7],[8,2]];
 const CW_END = "Hepsini bildin. Demek ki beni ezbere biliyorsun.";
 /* Erken basınca sırayla çıkan cevaplar */
 const WAIT = ["Biraz daha sabret","Yine mi sen? Daha erken","Kapı kilitli, anahtar bende","Bu kadar merak etme, değecek","Her baktığında biraz daha yaklaşıyor","Sen sabredemedikçe ben daha çok seviniyorum","Hâlâ kilitli. Ama seni seviyorum","İpucu yok, sadece sabır","Ağacın ışıklarına bak, her gün biraz daha yanıyor","Tamam, bu sefer de olmadı"];
@@ -1055,7 +1055,7 @@ function cwBuild(){
     I.addEventListener("focus",()=>cwFocus(x));
     I.addEventListener("input",()=>{const v=up(I.value.replace(/[^a-zA-ZçğıöşüÇĞİÖŞÜ]/g,"")).slice(-1);I.value=v;cwSt[L.dataset.k]=v;cwSave();cwCheck();if(v)cwStep(1)});
     I.addEventListener("keydown",e=>{if(e.key=="Backspace"&&!I.value){e.preventDefault();cwStep(-1,true)}})});
-  const L=$("cwL");L.innerHTML=["a","d"].map(d=>`<b>${d=="a"?"Soldan sağa":"Yukarıdan aşağı"}</b>`+cwWords.filter(W=>W.d==d).sort((a,b)=>a.n-b.n).map(W=>`<button data-i="${W.i}">${W.n}. ${CW_CLUES[W.w]} (${W.w.length})</button>`).join("")).join("");
+  const L=$("cwL");L.innerHTML=["a","d"].map(d=>`<b>${d=="a"?"Soldan sağa":"Yukarıdan aşağı"}</b>`+cwWords.filter(W=>W.d==d).sort((a,b)=>a.n-b.n).map(W=>`<button data-i="${W.i}"><i>${W.n}</i><span>${CW_CLUES[W.w]}</span><em>${W.w.length} harf</em></button>`).join("")).join("");
   L.querySelectorAll("button").forEach(B=>B.onclick=()=>{const W=cwWords[B.dataset.i];cwDir=W.d;const x=W.cells.map(c=>cwCells[cwKey(c.R,c.C)]).find(c=>!c.I.value)||cwCells[cwKey(W.r,W.c)];x.I.focus()});
   cwCheck(true);
 }
@@ -1118,7 +1118,7 @@ function farmOpen(done){
   fTry(store("cfs")).then(ok=>{if(ok)return go();$("farm").hidden=false;L.hidden=false;const I=$("fPw"),B=$("fPwB"),E=$("fPwE");setTimeout(()=>I.focus(),300);
     const sub=async()=>{B.disabled=true;E.textContent="";if(await fTry(I.value)){ding(9,.08);L.hidden=true;go()}else{E.textContent="Olmadı. Bir daha dene, sen bilirsin";L.querySelector(".lk").classList.remove("no");void L.offsetWidth;L.querySelector(".lk").classList.add("no");ding(1,.06)}B.disabled=false};
     B.onclick=sub;I.onkeydown=e=>{if(e.key=="Enter")sub()}})}
-const FARM_CAP = ["Bir kahve, bir de sen","Kış ortasında dondurma","Yanında hep böyle gülüyorum","Asansörde bile yakışıyoruz","Gün batarken bile sen parlıyordun"];
+const FARM_CAP = ["","","","",""];
 const FMAP = [
   "############",
   "#HHHH..,..r#",
@@ -1199,7 +1199,7 @@ function farmStart(done){
   fit();addEventListener("resize",fit);
   const say2=(who,t,ms)=>{const T=$("fTalk");T.innerHTML=(who?`<b>${who}</b>`:"")+t;T.classList.add("on");clearTimeout(say2.h);if(ms!==0)say2.h=setTimeout(()=>T.classList.remove("on"),ms||5200)};
   const quest=()=>{$("fq").innerHTML=FS.q<5?`<b>Görev ${FS.q+1}/5</b>${FQ[FS.q]()}`:"<b>Tamamlandı</b>Bütün fotoğraflar açıldı";$("fAlb").textContent=`Albüm ${Math.min(FS.q,5)}/5`};
-  const photo=(i,el)=>{el.textContent="…";fPhoto(i).then(u=>{const im=new Image();im.alt=FARM_CAP[i];im.src=u;el.replaceChildren(im)}).catch(()=>{el.textContent=FARM_CAP[i]})};
+  const photo=(i,el)=>{el.textContent="…";fPhoto(i).then(u=>{const im=new Image();im.alt=FARM_CAP[i];im.src=u;el.replaceChildren(im)}).catch(()=>{el.textContent="Fotoğraf "+(i+1)})};
   const unlock=(i,then)=>{FS.busy=true;[0,4,7,9].forEach((k,j)=>setTimeout(()=>ding(k,.07),j*140));const P=$("fPol");photo(i,P.querySelector(".ph"));P.querySelector("p").textContent=FARM_CAP[i];P.querySelector("small").textContent=`${i+1}. fotoğrafın kilidi açıldı`;P.hidden=false;
     P.querySelector("button").onclick=()=>{P.hidden=true;FS.busy=false;then&&then()}};
   const finish=i=>{FS.q=i+1;store("ciftlik",FS.q);quest();unlock(i,()=>{quest();if(FS.q==3)say2("","Nuri Dede'nin yanına git, bir derdi var gibi.");if(FS.q==2)say2("","Çiftlikte bir şeyler parlıyor. Dikkatli bak.");if(FS.q==4)say2("","Çiçekler açtı. Hepsini topla.");if(FS.q==1)say2("","Tohumlar susadı. Kuyu sağ üstte.")})};
@@ -1231,7 +1231,7 @@ function farmStart(done){
     FS.p.path=path;FS.p.act=interact;if(!path.length&&interact){FS.p.d=interact[1]<sy?1:interact[1]>sy?0:interact[0]<sx?2:3;act(...interact);FS.p.act=null}};
   c.onpointerdown=e=>{if(FS.busy||FS.end)return;hush&&0;const tx=Math.floor((e.clientX-ox)/sc/TS),ty=Math.floor((e.clientY-oy)/sc/TS);if(tx<0||ty<0||tx>=FW||ty>=FH)return;
     const pd=$("fTalk");if(pd.classList.contains("on")&&!say2.h)pd.classList.remove("on");route(tx,ty)};
-  $("fAlb").onclick=()=>{const A=$("fAlbD");A.querySelector("div").innerHTML="";for(let i=0;i<5;i++){const d=document.createElement("figure");d.className="pol sm";const ph=document.createElement("div");ph.className="ph";if(i<FS.q)photo(i,ph);else ph.textContent="Kilitli";d.append(ph);const p=document.createElement("p");p.textContent=i<FS.q?FARM_CAP[i]:`${i+1}. görev`;d.append(p);A.querySelector("div").append(d)}A.hidden=false};
+  $("fAlb").onclick=()=>{const A=$("fAlbD");A.querySelector("div").innerHTML="";for(let i=0;i<5;i++){const d=document.createElement("figure");d.className="pol sm";const ph=document.createElement("div");ph.className="ph";if(i<FS.q)photo(i,ph);else ph.textContent="Kilitli";d.append(ph);const p=document.createElement("p");p.textContent=i<FS.q?"":`${i+1}. görev`;d.append(p);A.querySelector("div").append(d)}A.hidden=false};
   $("fAlbD").querySelector("button").onclick=()=>$("fAlbD").hidden=true;
   let last=performance.now(),t=0;
   const loop=now=>{if(!FS||FS.closed)return;const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;const P=FS.p;
@@ -1271,7 +1271,7 @@ function farmEnd(){
   const go=()=>{store("ciftlik",5);$("fq").innerHTML="<b>Son görev</b>Bu görev oyunda değil";
     setTimeout(()=>{const C=$("fCam"),[s,a,b]=FS.view;C.style.setProperty("--fx",a+(FERK[0]+1)*TS*s+"px");C.style.setProperty("--fy",b+(FERK[1]*TS-2)*s+"px");$("farm").classList.add("cam");C.hidden=false;[0,4,7].forEach((k,j)=>setTimeout(()=>ding(k,.06),j*200))},1200)};
   if(FS.q<5){FS.q=4;$("fTalk").innerHTML="<b>Erkut</b>Sonunda geldin. Bu çiçekler benim için mi? Gel, yanıma gel.";$("fTalk").classList.add("on");setTimeout(()=>{$("fTalk").classList.remove("on");FS.q=5;store("ciftlik",5);[0,4,7,9].forEach((k,j)=>setTimeout(()=>ding(k,.07),j*140));
-    const P=$("fPol");const ph=P.querySelector(".ph");ph.textContent="…";fPhoto(4).then(u=>{const im=new Image();im.src=u;ph.replaceChildren(im)}).catch(()=>{ph.textContent=FARM_CAP[4]});P.querySelector("p").textContent=FARM_CAP[4];P.querySelector("small").textContent="5. fotoğrafın kilidi açıldı";P.hidden=false;P.querySelector("button").onclick=()=>{P.hidden=true;go()}},3200)}
+    const P=$("fPol");const ph=P.querySelector(".ph");ph.textContent="…";fPhoto(4).then(u=>{const im=new Image();im.src=u;ph.replaceChildren(im)}).catch(()=>{ph.textContent="Fotoğraf 5"});P.querySelector("p").textContent=FARM_CAP[4];P.querySelector("small").textContent="5. fotoğrafın kilidi açıldı";P.hidden=false;P.querySelector("button").onclick=()=>{P.hidden=true;go()}},3200)}
   else go();
 }
 let camS=null;
