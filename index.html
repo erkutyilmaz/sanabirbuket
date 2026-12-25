@@ -86,6 +86,40 @@ button:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
 #cwL{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;text-align:start;margin-top:10px;font-size:14px}#cwL b{grid-column:1/-1;margin-top:4px;color:#8a3d49}#cwL button{text-align:start;font:inherit;color:inherit;padding:3px 0;min-height:30px}#cwL .ok{text-decoration:line-through;opacity:.5}
 #cwEnd{display:none;margin-top:12px;padding:12px;border-radius:12px;background:#fff;border:2px dashed #c9213b}#cwEnd.on{display:block}#cwEnd b{display:block;font:400 30px/1.2 "Yeseva One",Georgia,serif;color:#c9213b;letter-spacing:.12em}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#farm.cam #fq,#farm.cam #fAlb,#farm.cam #fTalk{display:none}
+#farm{position:fixed;inset:0;z-index:60;background:#1f3b1c;font-family:"Nunito Sans",system-ui,sans-serif;touch-action:manipulation;user-select:none;-webkit-user-select:none}#farm[hidden]{display:none}
+#fc{position:absolute;inset:0;image-rendering:pixelated}
+#fq{position:absolute;top:max(10px,env(safe-area-inset-top));left:10px;right:104px;background:#fff3e2;color:#3d1019;border:3px solid #7a4b2c;border-radius:12px;padding:7px 11px;font-size:14px;line-height:1.3;box-shadow:0 4px 0 rgba(0,0,0,.3)}
+#fq b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#c9213b}
+#fAlb{position:absolute;top:max(10px,env(safe-area-inset-top));right:10px;width:86px;min-height:48px;background:#c9213b;color:#fff;border:3px solid #7a1424;border-radius:12px;font:700 13px "Nunito Sans",system-ui,sans-serif;box-shadow:0 4px 0 rgba(0,0,0,.3)}
+#fTalk{position:absolute;left:10px;right:10px;bottom:max(14px,env(safe-area-inset-bottom));background:#fff3e2;border:3px solid #7a4b2c;border-radius:12px;padding:10px 14px;color:#3d1019;font-size:15px;line-height:1.4;box-shadow:0 4px 0 rgba(0,0,0,.3);opacity:0;transform:translateY(12px);transition:.3s;pointer-events:none}
+#fTalk.on{opacity:1;transform:none}#fTalk b{display:block;color:#c9213b;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+#fPol{position:absolute;inset:0;background:rgba(8,18,8,.78);display:grid;place-items:center;align-content:center;gap:16px;z-index:3}#fPol[hidden],#fAlbD[hidden],#fCam [hidden],#fCam[hidden]{display:none}
+#fPol small{color:#ffe3a3;font-size:15px;font-weight:600}
+.pol{margin:0;background:#fffdf8;padding:12px 12px 6px;width:min(72vw,300px);box-shadow:0 12px 34px rgba(0,0,0,.5);transform:rotate(-3deg)}#fPol .pol{animation:polIn .8s cubic-bezier(.2,1.3,.4,1)}
+.pol .ph{aspect-ratio:1;background:#ece3d6;display:grid;place-items:center;overflow:hidden;color:#9a8b78;font-size:15px}.pol img{width:100%;height:100%;object-fit:cover;display:block}
+.pol p{margin:8px 0 4px;text-align:center;font:17px "Yeseva One",Georgia,serif;color:#4a0d1a}
+@keyframes polIn{from{transform:translateY(60px) rotate(10deg) scale(.5);opacity:0}}
+.fbtn{background:#c9213b;color:#fff;border:0;border-radius:999px;padding:13px 30px;font:700 16px "Nunito Sans",system-ui,sans-serif;box-shadow:0 5px 0 #7a1424;min-height:48px}.fbtn.ghost{background:#fff3e2;color:#7a1424;box-shadow:0 5px 0 #d9b592}
+#fAlbD{position:absolute;inset:0;background:rgba(8,18,8,.92);overflow:auto;padding:max(18px,env(safe-area-inset-top)) 16px 30px;z-index:3}#fAlbD h3{color:#ffe3a3;font:24px "Yeseva One",Georgia,serif;text-align:center;margin:8px 0 18px}
+#fAlbD>div{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px;max-width:460px;margin:auto}#fAlbD .pol{width:auto;padding:7px 7px 2px}#fAlbD .pol:nth-child(even){transform:rotate(2.5deg)}#fAlbD .pol p{font-size:13px}
+.fx{position:absolute;top:max(12px,env(safe-area-inset-top));right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fff3e2;color:#4a0d1a;font-size:26px;line-height:1}
+#fCam{position:absolute;inset:0;z-index:4;background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 30%,rgba(0,0,0,.72) 75%);animation:camIn 1.2s;color:#fff}
+@keyframes camIn{from{opacity:0}}
+#fCam .cn{position:absolute;width:44px;height:44px;border:3px solid #fff;opacity:.92}#fCam .cn.a{top:max(16px,env(safe-area-inset-top));left:16px;border-right:0;border-bottom:0}#fCam .cn.b{top:max(16px,env(safe-area-inset-top));right:16px;border-left:0;border-bottom:0}#fCam .cn.c{bottom:16px;left:16px;border-right:0;border-top:0}#fCam .cn.d{bottom:16px;right:16px;border-left:0;border-top:0}
+#fRec{position:absolute;top:calc(max(16px,env(safe-area-inset-top)) + 12px);left:72px;font:700 14px "Nunito Sans",system-ui,sans-serif;color:#ff4d5e;animation:rec 1.2s infinite}@keyframes rec{50%{opacity:.25}}
+#fDate{position:absolute;top:calc(max(16px,env(safe-area-inset-top)) + 12px);right:72px;font:600 14px ui-monospace,monospace;letter-spacing:.1em;color:#ffe3a3}
+#fCam .fo{position:absolute;left:var(--fx,50%);top:var(--fy,40%);width:120px;height:120px;margin:-60px 0 0 -60px;border:2px solid rgba(255,227,163,.9);border-radius:6px;animation:focus 2.4s infinite}@keyframes focus{0%,100%{transform:scale(1)}50%{transform:scale(.88)}}
+#fCamTxt,#fAfter{position:absolute;left:22px;right:22px;bottom:max(96px,calc(env(safe-area-inset-bottom) + 96px));text-align:center;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+#fCamTxt h4,#fAfter h4{font:clamp(22px,6.2vw,30px)/1.2 "Yeseva One",Georgia,serif;margin:0 0 10px;color:#ffe3a3}#fCamTxt p,#fAfter p{font-size:16px;line-height:1.5;margin:0 auto;max-width:420px}
+#fGo{position:absolute;left:50%;transform:translateX(-50%);bottom:max(30px,calc(env(safe-area-inset-bottom) + 30px))}
+#fAfter{bottom:max(26px,calc(env(safe-area-inset-bottom) + 26px))}#fAfter p{margin-bottom:16px}#fAfter .fbtn{margin:6px}
+#fVid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);z-index:-1}
+#fCam.live,#fCam.after{background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 45%,rgba(0,0,0,.6) 90%)}#fCam.after{background:rgba(8,12,8,.85)}#fCam.after .fo,#fCam.live .fo{display:none}
+#fShot{position:absolute;left:50%;top:44%;width:min(72vw,330px);transform:translate(-50%,-50%) rotate(-2deg);box-shadow:0 14px 40px rgba(0,0,0,.6);animation:polIn .9s cubic-bezier(.2,1.3,.4,1)}
+#fCam.after:has(#fShot:not([hidden])) #fAfter h4{font-size:22px}
+#fCount{position:absolute;left:0;right:0;top:34%;text-align:center;font:clamp(90px,30vw,160px)/1 "Yeseva One",Georgia,serif;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.6)}#fCount.pop{animation:pop .9s}@keyframes pop{from{transform:scale(1.8);opacity:0}30%{opacity:1}to{transform:scale(.9);opacity:.2}}
+#fFlash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}#fFlash.on{animation:flash 1.1s}@keyframes flash{0%{opacity:1}100%{opacity:0}}
 </style>
 </head>
 <body>
@@ -115,6 +149,15 @@ button:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
 <button id="tap" hidden></button>
 <div id="note" class="off" role="status"><b id="line"></b><small id="count"></small></div>
 <button id="again" class="off">Mektubu oku</button>
+<div id="farm" hidden><canvas id="fc"></canvas><div id="fq"></div><button id="fAlb">Albüm 0/5</button><div id="fTalk"></div>
+<div id="fPol" hidden><small></small><figure class="pol"><div class="ph"></div><p></p></figure><button class="fbtn">Devam</button></div>
+<div id="fAlbD" hidden><button class="fx" aria-label="Kapat">×</button><h3>Albümümüz</h3><div></div></div>
+<div id="fCam" hidden><video id="fVid" playsinline muted hidden></video><img id="fShot" alt="Bizim ilk yılbaşımız" hidden><i class="cn a"></i><i class="cn b"></i><i class="cn c"></i><i class="cn d"></i><span id="fRec">● REC</span><span id="fDate">31.12.2026</span><span class="fo"></span>
+<div id="fCamTxt"><h4>Bu oyunun son karesi ekranda değil.</h4><p>Şu an yan yanasınız ve bu an bir daha aynı şekilde gelmeyecek. Telefonu ikinizin arasına tutun, birbirinize sokulun, ekrana bakın ve bu anı ölümsüzleştirin.</p></div>
+<button id="fGo" class="fbtn">Hazırız</button><b id="fCount"></b>
+<div id="fAfter" hidden><h4>İşte 2027'nin ilk karesi.</h4><p>Bundan sonraki bütün kareler de seninle olsun.</p><button id="fSave" class="fbtn ghost">Fotoğrafı kaydet</button><button id="fNext" class="fbtn">Hediyeni aç</button></div>
+<div id="fFlash"></div></div></div>
+
 <dialog id="letter" aria-label="Mektup"><p id="text" tabindex="-1" autofocus></p><button id="give">Hediyeni aç</button><button id="close" aria-label="Kapat">×</button></dialog>
 
 <script>
@@ -774,7 +817,7 @@ $("again").onclick=showLetter;
 $("close").onclick=()=>$("letter").close();
 $("letter").onclick=e=>{if(e.target==$("letter")){const q=$("letter").getBoundingClientRect();if(e.clientY<q.top||e.clientY>q.bottom||e.clientX<q.left||e.clientX>q.right)$("letter").close()}};
 $("letter").onclose=()=>{$("mail").classList.remove("open");$("mail").classList.add("ready")};
-$("give").onclick=()=>{$("letter").close();if(!opened&&!heartT)heartScene()};
+$("give").onclick=()=>{$("letter").close();if(!opened&&!heartT){if(store("ciftlik")!="6")farmOpen(()=>{store("ciftlik",6);heartScene()});else heartScene()}};
 
 /* ================= harflerden zarf ================= */
 let env=0,envSeen=false,EV=null,heartT=0,words=null,leave=0;
@@ -1052,6 +1095,184 @@ function size(){
   if(shownT&&!heartT)makeButtons();if(heartT)makeWords();if(env)makeEnv();if(still)frame(0);
 }
 addEventListener("resize",size);size();setTimeout(initGL,60);if(!still)requestAnimationFrame(frame);
+
+/* ================= çiftlik oyunu: mektuptan sonra, kalpten ve buketten önce ================= */
+const FARM_PHOTO = ["foto1.jpg","foto2.jpg","foto3.jpg","foto4.jpg","foto5.jpg"];
+const FARM_CAP = ["Fotoğraf 1","Fotoğraf 2","Fotoğraf 3","Fotoğraf 4","Fotoğraf 5"];
+const FMAP = [
+  "############",
+  "#HHHH..,..r#",
+  "#HHHH..,...#",
+  "#HHdHc.,..o#",
+  "#.....,,,..#",
+  "#.....,....#",
+  "#.ppp.,....#",
+  "#.....,....#",
+  "#.....,....#",
+  "#.....,..r.#",
+  "#..WWW,...##",
+  "#.WWWW,....#",
+  "#..WW.,....#",
+  "#.....,,,..#",
+  "##.........#",
+  "#....##....#",
+  "#.#........#",
+  "############"];
+const FW=12,FH=18,TS=16,FHEARTS=[[9,1],[1,9],[1,12],[10,14],[10,16]],FDEDE=[9,8],FCAT=[1,16],FERK=[3,4],FPLOTS=[[2,6],[3,6],[4,6]];
+const FQ = [
+  ()=>FS.seeds?`Tohumları ek (${FS.plots.filter(p=>p>=1).length}/3)`:"Evin yanındaki sandıktan tohum kesesini al",
+  ()=>FS.water?`Tohumları sula (${FS.plots.filter(p=>p>=2).length}/3)`:"Kuyudan su al",
+  ()=>`Çiftliğe 5 kalp saklandı. Parıltıları bul (${FS.hearts.filter(h=>h.got).length}/5)`,
+  ()=>FS.cat==2?"Pamuk'u Nuri Dede'ye götür":FS.cat==1?"Pamuk'u bul. Bir köşede saklanıyor olmalı":"Nuri Dede'yle konuş",
+  ()=>FS.picked<3?`Açan çiçekleri topla (${FS.picked}/3)`:"Erkut evin önünde seni bekliyor. Çiçekleri ona götür"];
+let FS=null;
+function farmOpen(done){
+  const Z=$("farm"),c=$("fc"),x=c.getContext("2d"),wc=document.createElement("canvas"),w=wc.getContext("2d"),bg=document.createElement("canvas"),b=bg.getContext("2d");
+  wc.width=bg.width=FW*TS;wc.height=bg.height=FH*TS;
+  const q0=Math.min(5,+(store("ciftlik")||0));
+  FS={q:q0,seeds:false,water:false,plots:[0,0,0].map(()=>q0>=4?4:q0>=2?3:q0>=1?1:0),hearts:FHEARTS.map(([a,b])=>({x:a,y:b,got:false})),cat:0,picked:0,
+     p:{x:7*TS+8,y:6*TS+12,d:0,path:[],act:null,ph:0},catP:{x:FCAT[0]*TS+8,y:FCAT[1]*TS+12},trail:[],busy:false,end:false,done};
+  if(q0>=4)FS.plots=[3,3,3];
+  const tile=(tx,ty)=>tx<0||ty<0||tx>=FW||ty>=FH?"#":FMAP[ty][tx];
+  const occ=(tx,ty)=>(tx==FDEDE[0]&&ty==FDEDE[1])||(FS.q==4&&FS.picked>=3&&tx==FERK[0]&&ty==FERK[1]);
+  const walk=(tx,ty)=>".,".includes(tile(tx,ty))&&!occ(tx,ty);
+  const rnd=(i)=>{const s=Math.sin(i*127.1+311.7)*43758.5453;return s-Math.floor(s)};
+  /* arka plan bir kez çizilir */
+  for(let ty=0;ty<FH;ty++)for(let tx=0;tx<FW;tx++){const X=tx*TS,Y=ty*TS,t=tile(tx,ty);
+    b.fillStyle="#73b24f";b.fillRect(X,Y,TS,TS);for(let k=0;k<5;k++){b.fillStyle=k%2?"#5f9c41":"#88c463";b.fillRect(X+(rnd(tx*31+ty*17+k)*15|0),Y+(rnd(tx*7+ty*41+k*3)*15|0),1,k%3?1:2)}
+    if(t==","){b.fillStyle="#dcb67c";b.fillRect(X,Y,TS,TS);for(let k=0;k<4;k++){b.fillStyle="#c49a5e";b.fillRect(X+(rnd(tx*13+ty*29+k)*14|0),Y+(rnd(tx*19+ty*11+k)*14|0),2,1)}}
+    if(t=="W"){b.fillStyle="#3f8fcf";b.fillRect(X,Y,TS,TS);b.fillStyle="#6fb6e6";if(tile(tx,ty-1)!="W")b.fillRect(X,Y,TS,2);if(tile(tx-1,ty)!="W")b.fillRect(X,Y,2,TS);if(tile(tx+1,ty)!="W")b.fillRect(X+14,Y,2,TS);if(tile(tx,ty+1)!="W")b.fillRect(X,Y+14,TS,2)}
+    if(t=="p"){b.fillStyle="#6e4325";b.fillRect(X+1,Y+1,14,14);b.fillStyle="#58351c";for(let k=0;k<3;k++)b.fillRect(X+2,Y+3+k*4,12,1)}
+    if(t=="#"){b.fillStyle="#6b4226";b.fillRect(X+6,Y+9,4,7);b.fillStyle="#2f7a3a";b.beginPath();b.arc(X+8,Y+7,7,0,TAU);b.fill();b.fillStyle="#3f8f45";b.beginPath();b.arc(X+6,Y+5,3.5,0,TAU);b.fill();b.fillStyle="#256a30";b.fillRect(X+9,Y+9,4,2)}
+    if(t=="r"){b.fillStyle="#8c8f95";b.beginPath();b.ellipse(X+8,Y+10,6,5,0,0,TAU);b.fill();b.fillStyle="#b4b7bc";b.fillRect(X+5,Y+7,4,2)}
+    if(t=="c"){b.fillStyle="#8a5530";b.fillRect(X+2,Y+5,12,10);b.fillStyle="#a8693c";b.fillRect(X+2,Y+5,12,3);b.fillStyle="#ffd257";b.fillRect(X+7,Y+8,2,3);b.fillStyle="#5e3a20";b.fillRect(X+2,Y+14,12,1)}
+    if(t=="o"){b.fillStyle="#6b4226";b.fillRect(X+2,Y,2,10);b.fillRect(X+12,Y,2,10);b.fillStyle="#b8404a";b.fillRect(X+1,Y-2,14,3);b.fillStyle="#9a9ca0";b.beginPath();b.ellipse(X+8,Y+11,7,4.5,0,0,TAU);b.fill();b.fillStyle="#2c5f8a";b.beginPath();b.ellipse(X+8,Y+10,4.5,2.5,0,0,TAU);b.fill()}
+  }
+  /* ev */
+  b.fillStyle="#f0d2a8";b.fillRect(17,33,62,31);b.fillStyle="#d9b88c";for(let k=0;k<4;k++)b.fillRect(17,38+k*7,62,1);
+  b.fillStyle="#b8404a";b.beginPath();b.moveTo(13,35);b.lineTo(48,12);b.lineTo(83,35);b.fill();b.fillStyle="#9a2f3a";for(let k=0;k<4;k++)b.fillRect(22+k*3,30-k*4,52-k*6,1);
+  b.fillStyle="#7a4b2c";b.fillRect(64,14,6,12);b.fillStyle="#7a4b2c";b.fillRect(52,48,9,16);b.fillStyle="#ffd257";b.fillRect(58,56,1,2);
+  b.fillStyle="#fff3e2";b.fillRect(23,42,14,11);b.fillStyle="#9fd4f0";b.fillRect(25,44,10,7);b.fillStyle="#fff3e2";b.fillRect(29,44,1,7);b.fillRect(25,47,10,1);
+  b.fillStyle="#ef4a60";b.fillRect(23,53,14,3);b.fillStyle="#ffd257";b.fillRect(25,52,2,2);b.fillRect(32,52,2,2);
+  b.fillStyle="#fff";b.fillRect(46,26,10,2);b.fillStyle="#c9213b";b.fillRect(48,22,6,5);
+
+  const person=(X,Y,o)=>{X=Math.round(X);Y=Math.round(Y);const st=o.walk?Math.sin(o.ph*12)>0?1:-1:0;
+    w.fillStyle="rgba(0,0,0,.22)";w.beginPath();w.ellipse(X,Y,5,1.8,0,0,TAU);w.fill();
+    if(o.long&&o.d!=1){w.fillStyle=o.hair;w.fillRect(X-4,Y-17,8,10)}
+    w.fillStyle=o.pants;w.fillRect(X-3,Y-5,2,4+(st>0?1:0));w.fillRect(X+1,Y-5,2,4+(st<0?1:0));
+    w.fillStyle=o.shirt;w.fillRect(X-4,Y-11,8,7);w.fillStyle=o.skin;w.fillRect(X-5,Y-10+(st>0?1:0),1,5);w.fillRect(X+4,Y-10+(st<0?1:0),1,5);
+    w.fillStyle=o.skin;w.fillRect(X-3,Y-17,6,6);w.fillStyle=o.hair;w.fillRect(X-4,Y-18,8,3);
+    if(o.d==1){w.fillRect(X-3,Y-17,6,(o.long?8:5))}else{w.fillRect(X-4,Y-17,1,o.long?7:3);w.fillRect(X+3,Y-17,1,o.long?7:3);
+      w.fillStyle="#2a1a14";if(o.d==0){w.fillRect(X-2,Y-14,1,1);w.fillRect(X+1,Y-14,1,1);w.fillStyle="#f29aa0";w.fillRect(X-3,Y-13,1,1);w.fillRect(X+2,Y-13,1,1)}else w.fillRect(X+(o.d==2?-2:1),Y-14,1,1)}
+    if(o.beard){w.fillStyle=o.beard;w.fillRect(X-3,Y-13,6,2)}
+    if(o.hat){w.fillStyle="#e8c46a";w.fillRect(X-6,Y-18,12,1);w.fillRect(X-3,Y-21,6,3)}
+    if(o.bq){w.fillStyle="#2b8a63";w.fillRect(X-1,Y-9,2,4);w.fillStyle="#ef4a60";w.fillRect(X-3,Y-12,2,2);w.fillRect(X+1,Y-12,2,2);w.fillStyle="#ffd257";w.fillRect(X-1,Y-13,2,2)}
+    if(o.can){w.fillStyle="#7d8ea0";w.fillRect(X+4,Y-8,4,4);w.fillStyle="#3f8fcf";w.fillRect(X+5,Y-8,2,1)}
+    if(o.bag){w.fillStyle="#c79a5b";w.fillRect(X+4,Y-8,4,4);w.fillStyle="#8a5530";w.fillRect(X+5,Y-9,2,1)}};
+  const ME={hair:"#6b3b22",skin:"#f6cfb2",shirt:"#c9213b",pants:"#4a3a5c",long:1},ER={hair:"#1d1a1a",skin:"#e9bf9c",shirt:"#2b3d6b",pants:"#2a2a33"},DE={hair:"#dcdcdc",skin:"#e8bf9a",shirt:"#4e7a3a",pants:"#5b3a26",beard:"#e6e6e6",hat:1};
+  const cat=(X,Y,t)=>{X=Math.round(X);Y=Math.round(Y);w.fillStyle="rgba(0,0,0,.2)";w.fillRect(X-4,Y-1,8,2);w.fillStyle="#fffaf2";w.fillRect(X-4,Y-5,7,4);w.fillRect(X+2,Y-8,4,4);w.fillRect(X+2,Y-9,1,1);w.fillRect(X+5,Y-9,1,1);w.fillRect(X-6,Y-7+(Math.sin(t*4)>0?1:0),2,1);w.fillRect(X-5,Y-6,1,2);w.fillStyle="#3a2a20";w.fillRect(X+3,Y-7,1,1);w.fillRect(X+5,Y-7,1,1);w.fillStyle="#f29aa0";w.fillRect(X+4,Y-6,1,1)};
+  const heart=(X,Y,s)=>{w.fillStyle="#ef4a60";w.fillRect(X-3,Y-2,2,1);w.fillRect(X+1,Y-2,2,1);w.fillRect(X-4,Y-1,8,2);w.fillRect(X-3,Y+1,6,1);w.fillRect(X-2,Y+2,4,1);w.fillRect(X-1,Y+3,2,1);w.fillStyle="#ffc4cb";w.fillRect(X-3,Y-1,1,1);
+    if(s){w.fillStyle="#fff6c8";w.fillRect(X+4,Y-5,1,3);w.fillRect(X+3,Y-4,3,1)}};
+  let sc=2,ox=0,oy=0;
+  const fit=()=>{const dpr=Math.min(2,devicePixelRatio||1),Wd=innerWidth,Hd=innerHeight,top=Math.min(96,Hd*.13),bot=Math.min(110,Hd*.14);sc=Math.min(Wd/(FW*TS),(Hd-top-bot)/(FH*TS));ox=(Wd-FW*TS*sc)/2;oy=top+((Hd-top-bot)-FH*TS*sc)/2;
+    FS.view=[sc,ox,oy];c.width=Wd*dpr;c.height=Hd*dpr;c.style.width=Wd+"px";c.style.height=Hd+"px";x.setTransform(dpr,0,0,dpr,0,0);x.imageSmoothingEnabled=false};
+  fit();addEventListener("resize",fit);
+  const say2=(who,t,ms)=>{const T=$("fTalk");T.innerHTML=(who?`<b>${who}</b>`:"")+t;T.classList.add("on");clearTimeout(say2.h);if(ms!==0)say2.h=setTimeout(()=>T.classList.remove("on"),ms||5200)};
+  const quest=()=>{$("fq").innerHTML=FS.q<5?`<b>Görev ${FS.q+1}/5</b>${FQ[FS.q]()}`:"<b>Tamamlandı</b>Bütün fotoğraflar açıldı";$("fAlb").textContent=`Albüm ${Math.min(FS.q,5)}/5`};
+  const photo=(i,el)=>{el.innerHTML="";const im=new Image();im.alt=FARM_CAP[i];im.onerror=()=>{el.textContent=FARM_CAP[i]};im.src=FARM_PHOTO[i];el.appendChild(im)};
+  const unlock=(i,then)=>{FS.busy=true;[0,4,7,9].forEach((k,j)=>setTimeout(()=>ding(k,.07),j*140));const P=$("fPol");photo(i,P.querySelector(".ph"));P.querySelector("p").textContent=FARM_CAP[i];P.querySelector("small").textContent=`${i+1}. fotoğrafın kilidi açıldı`;P.hidden=false;
+    P.querySelector("button").onclick=()=>{P.hidden=true;FS.busy=false;then&&then()}};
+  const finish=i=>{FS.q=i+1;store("ciftlik",FS.q);quest();unlock(i,()=>{quest();if(FS.q==3)say2("","Nuri Dede'nin yanına git, bir derdi var gibi.");if(FS.q==2)say2("","Çiftlikte bir şeyler parlıyor. Dikkatli bak.");if(FS.q==4)say2("","Çiçekler açtı. Hepsini topla.");if(FS.q==1)say2("","Tohumlar susadı. Kuyu sağ üstte.")})};
+  const near=(tx,ty)=>{const pt=[FS.p.x/TS|0,FS.p.y/TS|0];return Math.abs(pt[0]-tx)+Math.abs(pt[1]-ty)<=1};
+  const act=(tx,ty)=>{const t=tile(tx,ty);
+    if(tx==FDEDE[0]&&ty==FDEDE[1]){
+      if(FS.q<3)return say2("Nuri Dede","Ooo, hoş geldin kızım! Önce işini bitir, sonra uğra. Sana bir hikâyem var.");
+      if(FS.q>3)return say2("Nuri Dede","Pamuk'u bulduğun için sağ ol. Erkut seni bekliyor, hadi koş!");
+      if(FS.cat==0){FS.cat=1;quest();return say2("Nuri Dede","Kedim Pamuk yine kayboldu. Çiftliğin bir köşesinde saklanıyordur. Bulursan sana çok güzel bir şey vereceğim.",7000)}
+      if(FS.cat==1)return say2("Nuri Dede","Pamuk minicik ama çok meraklıdır. Ağaçların arkasına bak.");
+      if(FS.cat==2){FS.cat=3;FS.catP={x:(FDEDE[0]-1)*TS+8,y:FDEDE[1]*TS+12};say2("Nuri Dede","Pamuk'umu buldun! Al bakalım, bunu yerde buldum. Sanırım sizin.",4000);setTimeout(()=>finish(3),900);return}}
+    if(FS.q==4&&FS.picked>=3&&tx==FERK[0]&&ty==FERK[1])return farmEnd();
+    if(FS.q==3&&FS.cat==1&&Math.abs(FS.catP.x-(tx*TS+8))<9&&Math.abs(FS.catP.y-(ty*TS+12))<9){FS.cat=2;ding(8,.07);quest();return say2("","Pamuk seni gördü ve peşine takıldı. Şimdi Nuri Dede'ye götür.")}
+    if(t=="c"){if(FS.q!=0)return say2("","Sandık boş. Tohumları zaten aldın.");if(!FS.seeds){FS.seeds=true;ding(5,.07);quest();say2("","Tohum kesesini aldın. Şimdi tarhlara dokun.")}return}
+    if(t=="o"){if(FS.q!=1)return say2("","Kuyunun suyu buz gibi.");if(!FS.water){FS.water=true;ding(3,.07);quest();say2("","Kovayı doldurdun. Tohumları sula.")}return}
+    if(t=="p"){const i=FPLOTS.findIndex(([a,b])=>a==tx&&b==ty);
+      if(FS.q==0){if(!FS.seeds)return say2("","Önce tohum lazım. Sandık evin yanında.");if(FS.plots[i]==0){FS.plots[i]=1;ding(4+i,.07);quest();if(FS.plots.every(p=>p>=1))finish(0)}return}
+      if(FS.q==1){if(!FS.water)return say2("","Toprak kuru. Önce kuyudan su al.");if(FS.plots[i]==1){FS.plots[i]=2;ding(6+i,.07);quest();if(FS.plots.every(p=>p>=2)){setTimeout(()=>{FS.plots=[3,3,3];[2,5,9].forEach((k,j)=>setTimeout(()=>ding(k,.06),j*150))},700);setTimeout(()=>finish(1),1500)}}return}
+      if(FS.q==4&&FS.plots[i]==3){FS.plots[i]=4;FS.picked++;ding(7+i,.07);quest();if(FS.picked>=3)say2("","Çok güzel bir buket oldu. Erkut evin önünde seni bekliyor.",6000);return}
+      return say2("",FS.plots[i]==3?"Çiçekler çok güzel açtı.":"Burası bizim küçük bahçemiz.")}
+  };
+  const route=(tx,ty)=>{const sx=FS.p.x/TS|0,sy=FS.p.y/TS|0,goals=new Set();let interact=null;
+    const ent=(tx==FDEDE[0]&&ty==FDEDE[1])||(FS.q==4&&FS.picked>=3&&tx==FERK[0]&&ty==FERK[1])||(FS.q==3&&FS.cat==1&&tx==FCAT[0]&&ty==FCAT[1]);
+    if(walk(tx,ty)&&!ent)goals.add(tx+","+ty);else{if(tile(tx,ty)=="#"||tile(tx,ty)=="H"||tile(tx,ty)=="W"||tile(tx,ty)=="r"||tile(tx,ty)=="d")return;interact=[tx,ty];[[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b])=>{if(walk(tx+a,ty+b))goals.add((tx+a)+","+(ty+b))})}
+    if(!goals.size)return;
+    const prev={},Q=[[sx,sy]];prev[sx+","+sy]=null;let end=null;
+    while(Q.length){const [a,b]=Q.shift();if(goals.has(a+","+b)){end=[a,b];break}for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const k=(a+dx)+","+(b+dy);if(k in prev||!walk(a+dx,b+dy))continue;prev[k]=[a,b];Q.push([a+dx,b+dy])}}
+    if(!end)return;const path=[];let k=end;while(k&&!(k[0]==sx&&k[1]==sy)){path.unshift(k);k=prev[k[0]+","+k[1]]}
+    FS.p.path=path;FS.p.act=interact;if(!path.length&&interact){FS.p.d=interact[1]<sy?1:interact[1]>sy?0:interact[0]<sx?2:3;act(...interact);FS.p.act=null}};
+  c.onpointerdown=e=>{if(FS.busy||FS.end)return;hush&&0;const tx=Math.floor((e.clientX-ox)/sc/TS),ty=Math.floor((e.clientY-oy)/sc/TS);if(tx<0||ty<0||tx>=FW||ty>=FH)return;
+    const pd=$("fTalk");if(pd.classList.contains("on")&&!say2.h)pd.classList.remove("on");route(tx,ty)};
+  $("fAlb").onclick=()=>{const A=$("fAlbD");A.querySelector("div").innerHTML="";for(let i=0;i<5;i++){const d=document.createElement("figure");d.className="pol sm";const ph=document.createElement("div");ph.className="ph";if(i<FS.q)photo(i,ph);else ph.textContent="Kilitli";d.append(ph);const p=document.createElement("p");p.textContent=i<FS.q?FARM_CAP[i]:`${i+1}. görev`;d.append(p);A.querySelector("div").append(d)}A.hidden=false};
+  $("fAlbD").querySelector("button").onclick=()=>$("fAlbD").hidden=true;
+  let last=performance.now(),t=0;
+  const loop=now=>{if(!FS||FS.closed)return;const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;const P=FS.p;
+    if(P.path.length&&!FS.busy){const [nx,ny]=P.path[0],gx=nx*TS+8,gy=ny*TS+12,dx=gx-P.x,dy=gy-P.y,d=Math.hypot(dx,dy),sp=58*dt;P.ph+=dt;
+      if(Math.abs(dx)>Math.abs(dy))P.d=dx<0?2:3;else if(d>.1)P.d=dy<0?1:0;
+      if(d<=sp){P.x=gx;P.y=gy;P.path.shift();FS.trail.push([gx,gy]);if(FS.trail.length>4)FS.trail.shift();
+        if(FS.q==2){const h=FS.hearts.find(h=>!h.got&&h.x==nx&&h.y==ny);if(h){h.got=true;ding(5+FS.hearts.filter(h=>h.got).length,.07);quest();if(FS.hearts.every(h=>h.got))finish(2)}}
+        if(!P.path.length&&P.act){const [ax,ay]=P.act;P.d=ay<ny?1:ay>ny?0:ax<nx?2:3;P.act=null;act(ax,ay)}}
+      else{P.x+=dx/d*sp;P.y+=dy/d*sp}}
+    if(FS.cat==2&&FS.trail.length>1){const [gx,gy]=FS.trail[Math.max(0,FS.trail.length-2)],dx=gx-FS.catP.x,dy=gy-FS.catP.y,d=Math.hypot(dx,dy);if(d>1){const s=Math.min(d,62*dt);FS.catP.x+=dx/d*s;FS.catP.y+=dy/d*s}}
+    w.drawImage(bg,0,0);
+    for(let ty=10;ty<13;ty++)for(let tx=2;tx<6;tx++)if(tile(tx,ty)=="W"){w.fillStyle="rgba(255,255,255,.55)";const o=(t*6+tx*5+ty*3)%12;w.fillRect(tx*TS+2+o,ty*TS+6+((tx+ty)%2)*4,3,1)}
+    FPLOTS.forEach(([a,bb],i)=>{const X=a*TS,Y=bb*TS,s=FS.plots[i];if(s>=2){w.fillStyle="#4d2e17";w.fillRect(X+1,Y+1,14,14);w.fillStyle="#3d2412";for(let k=0;k<3;k++)w.fillRect(X+2,Y+3+k*4,12,1)}
+      if(s==1){w.fillStyle="#e8d39a";[[4,4],[10,6],[6,10],[11,11]].forEach(([u,v])=>w.fillRect(X+u,Y+v,1,1))}
+      if(s==2){w.fillStyle="#5fb24a";w.fillRect(X+7,Y+7,2,5);w.fillRect(X+5,Y+7,2,1);w.fillRect(X+9,Y+6,2,1)}
+      if(s==3){w.fillStyle="#2b8a63";w.fillRect(X+7,Y+5,2,9);w.fillRect(X+4,Y+9,3,1);w.fillRect(X+9,Y+8,3,1);const k=Math.sin(t*2+i)>0?1:0;w.fillStyle=["#ef4a60","#ff8a99","#f23d55"][i];w.fillRect(X+5,Y+1+k,6,5);w.fillStyle="#ffd257";w.fillRect(X+7,Y+3+k,2,2)}
+      if(s==4){w.fillStyle="#2b8a63";w.fillRect(X+7,Y+10,2,3)}});
+    if(FS.q==2)FS.hearts.forEach((h,i)=>{if(!h.got)heart(h.x*TS+8,h.y*TS+8+Math.round(Math.sin(t*3+i)),Math.sin(t*5+i*2)>.3)});
+    const ents=[];
+    ents.push({y:FDEDE[1]*TS+12,f:()=>person(FDEDE[0]*TS+8,FDEDE[1]*TS+12,{...DE,d:2,ph:0})});
+    if(FS.q>=3||FS.cat>=1)if(FS.cat>=1&&FS.q==3||FS.q>3)ents.push({y:FS.catP.y,f:()=>cat(FS.catP.x,FS.catP.y,t)});
+    if(FS.q==4&&FS.picked>=3||FS.end)ents.push({y:FERK[1]*TS+12,f:()=>person(FERK[0]*TS+8,FERK[1]*TS+12,{...ER,d:FS.end?0:3,ph:0})});
+    ents.push({y:P.y,f:()=>person(P.x,P.y,{...ME,d:P.d,walk:P.path.length>0,ph:P.ph,bq:FS.q==4&&FS.picked>0,can:FS.q==1&&FS.water,bag:FS.q==0&&FS.seeds})});
+    if(FS.q==4&&FS.picked>=3&&!FS.end){const X=FERK[0]*TS+8,Y=FERK[1]*TS-12+Math.round(Math.sin(t*3)*1.5);heart(X,Y,1)}
+    if(FS.q==3&&FS.cat==0){w.fillStyle="#fff3e2";const X=FDEDE[0]*TS+8,Y=FDEDE[1]*TS-12+Math.round(Math.sin(t*3));w.fillRect(X-1,Y-4,2,5);w.fillRect(X-1,Y+2,2,2);w.fillStyle="#c9213b";w.fillRect(X-1,Y-4,2,5);w.fillRect(X-1,Y+2,2,2)}
+    ents.sort((a,b)=>a.y-b.y).forEach(e=>e.f());
+    if(FS.end){for(let k=0;k<6;k++){const u=(t*.35+k/6)%1;heart(FERK[0]*TS+12+Math.sin(t*2+k)*10,FERK[1]*TS-6-u*30,0)}}
+    x.fillStyle="#1f3b1c";x.fillRect(0,0,innerWidth,innerHeight);x.drawImage(wc,ox,oy,FW*TS*sc,FH*TS*sc);
+    requestAnimationFrame(loop)};
+  Z.hidden=false;quest();requestAnimationFrame(loop);
+  if(FS.q>=5)return farmEnd();
+  say2("",FS.q?"Kaldığın yerden devam ediyorsun.":"Burası bizim küçük çiftliğimiz. Gitmek istediğin yere dokun, oraya yürürsün. Bir şeye dokunursan onunla ilgilenirsin.",FS.q?3000:8000);
+}
+function farmEnd(){
+  if(FS.end)return;FS.end=true;$("fTalk").classList.remove("on");
+  FS.p.path=[];FS.p.x=(FERK[0]+1)*TS+8;FS.p.y=FERK[1]*TS+12;FS.p.d=0;
+  const go=()=>{store("ciftlik",5);$("fq").innerHTML="<b>Son görev</b>Bu görev oyunda değil";
+    setTimeout(()=>{const C=$("fCam"),[s,a,b]=FS.view;C.style.setProperty("--fx",a+(FERK[0]+1)*TS*s+"px");C.style.setProperty("--fy",b+(FERK[1]*TS-2)*s+"px");$("farm").classList.add("cam");C.hidden=false;[0,4,7].forEach((k,j)=>setTimeout(()=>ding(k,.06),j*200))},1200)};
+  if(FS.q<5){FS.q=4;$("fTalk").innerHTML="<b>Erkut</b>Sonunda geldin. Bu çiçekler benim için mi? Gel, yanıma gel.";$("fTalk").classList.add("on");setTimeout(()=>{$("fTalk").classList.remove("on");FS.q=5;store("ciftlik",5);[0,4,7,9].forEach((k,j)=>setTimeout(()=>ding(k,.07),j*140));
+    const P=$("fPol");const ph=P.querySelector(".ph");ph.innerHTML="";const im=new Image();im.onerror=()=>{ph.textContent=FARM_CAP[4]};im.src=FARM_PHOTO[4];ph.append(im);P.querySelector("p").textContent=FARM_CAP[4];P.querySelector("small").textContent="5. fotoğrafın kilidi açıldı";P.hidden=false;P.querySelector("button").onclick=()=>{P.hidden=true;go()}},3200)}
+  else go();
+}
+let camS=null;
+async function camStart(){
+  const C=$("fCam"),V=$("fVid");C.classList.add("live");$("fCamTxt").hidden=true;$("fGo").hidden=true;
+  try{camS=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:1280},height:{ideal:1280}},audio:false});V.srcObject=camS;await V.play();V.hidden=false}catch{camS=null}
+  const N=$("fCount");for(const n of [3,2,1]){N.textContent=n;N.classList.remove("pop");void N.offsetWidth;N.classList.add("pop");ding(n==1?9:5,.08);await new Promise(r=>setTimeout(r,1000))}N.textContent="";
+  const FL=$("fFlash");FL.classList.remove("on");void FL.offsetWidth;FL.classList.add("on");try{audio();const t=ac.currentTime,o=ac.createBufferSource(),bf=ac.createBuffer(1,ac.sampleRate*.12,ac.sampleRate),d=bf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3)*.5;o.buffer=bf;o.connect(ac.destination);o.start(t)}catch{}
+  let url=null;
+  if(camS&&V.videoWidth){const s=Math.min(V.videoWidth,V.videoHeight),k=document.createElement("canvas"),pad=Math.round(s*.05),bot=Math.round(s*.2);k.width=s+pad*2;k.height=s+pad+bot;const q=k.getContext("2d");
+    q.fillStyle="#fffdf8";q.fillRect(0,0,k.width,k.height);q.save();q.translate(pad+s,pad);q.scale(-1,1);q.drawImage(V,(V.videoWidth-s)/2,(V.videoHeight-s)/2,s,s,0,0,s,s);q.restore();
+    q.fillStyle="#c9213b";q.textAlign="center";q.font=`${Math.round(s*.06)}px "Yeseva One",Georgia,serif`;q.fillText("Bizim ilk yılbaşımız",k.width/2,s+pad+bot*.48);q.fillStyle="#8a3d49";q.font=`${Math.round(s*.035)}px "Nunito Sans",system-ui,sans-serif`;q.fillText("31 Aralık 2026",k.width/2,s+pad+bot*.78);
+    url=k.toDataURL("image/jpeg",.92);camS.getTracks().forEach(t=>t.stop());V.hidden=true;const I=$("fShot");I.src=url;I.hidden=false}
+  C.classList.remove("live");C.classList.add("after");
+  $("fAfter").hidden=false;$("fSave").hidden=!url;
+  $("fSave").onclick=async()=>{try{const bl=await (await fetch(url)).blob(),fl=new File([bl],"bizim-ilk-yilbasimiz.jpg",{type:"image/jpeg"});if(navigator.canShare&&navigator.canShare({files:[fl]})){await navigator.share({files:[fl]});return}}catch{}const a=document.createElement("a");a.href=url;a.download="bizim-ilk-yilbasimiz.jpg";a.click()};
+}
+function farmClose(){if(camS)camS.getTracks().forEach(t=>t.stop());FS.closed=true;$("farm").hidden=true;$("farm").classList.remove("cam");const d=FS.done;FS=null;d&&d()}
+$("fGo").onclick=camStart;$("fNext").onclick=farmClose;
+
+if(location.hash=="#erkut-ciftlik"){try{localStorage.removeItem("ciftlik")}catch{}farmOpen(()=>{})}
 }
 </script>
 </body>
